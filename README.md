@@ -166,21 +166,6 @@ adb shell "su -c 'id; getenforce'"
 - **Prime loop** (20 setsockopt) pre-stamps kernel stack before consumer
 - **stamp_pause** eliminates rb_insert race during Phase B chain walk
 
-### 10 bugs found and fixed during development
-
-| # | Bug | Fix |
-|---|-----|-----|
-| 1 | stamp_copy_depth wrong (0x1D0) | 0x218 — missed sock_common frame |
-| 2 | /dev/ashmem blocked by SELinux | Use /dev/uinput instead |
-| 3 | Wrong uinput_misc symbol | Correct address from vmlinux |
-| 4 | Freed fops page → TV reboot | Restore original fops after use |
-| 5 | selinux_state.initialized zeroed | ARM32 unaligned write corruption |
-| 6 | Still black screen | 4-byte aligned read-modify-write |
-| 7 | V370 Phase A crash | init_task+0x5c0 = 0xc350 (timer_slack_ns), move lock to +0x5b0 |
-| 8 | V370 rb_insert race (~33%) | stamp_pause before set_nice in Phase B |
-| 9 | V370 re-run crash | Early SELinux=0 check (single-use per boot) |
-| 10 | V370 full root crash | Prime loop + Phase A no-pause (kernel stack race) |
-
 ## Upstream references
 
 - **GhostLock**: [R0rt1z2/GhostLock](https://github.com/R0rt1z2/GhostLock) (branch 4.14 — original Fire TV exploit)
