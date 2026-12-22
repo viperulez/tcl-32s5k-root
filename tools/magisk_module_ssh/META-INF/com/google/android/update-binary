@@ -1,0 +1,27 @@
+#!/sbin/sh
+TMPDIR=/dev/tmp
+MOUNTPATH=/dev/magisk_merge
+rm -rf $MOUNTPATH
+mkdir -p $MOUNTPATH
+
+# Default permissions
+umask 022
+
+# Magisk module installer script (simplified)
+ZIPFILE=$3
+OUTFD=$2
+
+ui_print() {
+    echo -e "ui_print $1\nui_print" > /proc/self/fd/$OUTFD
+}
+
+ui_print "Installing SSH Persist module..."
+
+MODPATH=$MOUNTPATH/ssh-persist
+mkdir -p $MODPATH
+
+unzip -o "$ZIPFILE" module.prop service.sh -d $MODPATH
+chmod 755 $MODPATH/service.sh
+
+ui_print "Done!"
+exit 0

@@ -1,0 +1,4 @@
+name=
+cmdline=quiet no_autorun_log=1 loglevel=1 dbg_mutex=0 androidboot.boot_devices=mstar_mci.0 CONFIG_TCL_USE_FPP_DMX=y buildvariant=user
+os_version=11.0.0
+os_patch_level=2025-03

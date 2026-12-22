@@ -1,0 +1,6 @@
+id=ssh-persist
+name=Persistent SSH Server
+version=1.0
+versionCode=1
+author=viper
+description=Starts dropbear SSH on /persist/ssh at boot (port 2222)

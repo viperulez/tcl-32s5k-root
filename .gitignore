@@ -1,0 +1,102 @@
+# ============================================================
+# TCL 32S5K Root - .gitignore
+# ============================================================
+
+# --- Large binary directories (multi-GB) ---
+partitions_backup/
+partitions_backup_v370/
+root_extracts_v370/
+firmware_download/
+firmware_ota/
+firmware_extracts/
+apk_analysis/
+
+# --- Project-specific files (not for repo) ---
+CLAUDE.md
+
+# --- Upstream repos with their own .git (reference only) ---
+tools/ghostlock/ghostlock-4.9/
+tools/mstar-bin-tool/
+mali-pagecache-root/
+
+# --- Kernel ELF images (18-23 MB each) ---
+*.elf
+v370_kernel/boot.img
+v370_kernel/kernel.gz
+
+# --- Magisk prep images (keep only config) ---
+magisk_prep/*.img
+magisk_prep/kernel
+magisk_prep/dtb
+magisk_prep/ramdisk.cpio
+magisk_prep/ramdisk_orig/
+
+# --- Compiled binaries ---
+tools/ghostlock/ghostlock-4.14/build/
+tools/ghostlock/find_tasks_arm32
+tools/ghostlock/trigger_arm32
+exploit/bin/
+exploit/*.o
+exploit/*.bin
+exploit/*.stripped
+exploit/root_cve22706_tcl32s5k
+exploit/read_kmem
+exploit/selinux_disable
+exploit/kptr_v370
+exploit/root_v370
+exploit/root_libc_v370
+exploit/patch_adbd_v370
+
+# --- AES/EFUSE compiled artifacts ---
+tools/aes_efuse/*.ko
+tools/aes_efuse/*.o
+tools/aes_efuse/*.so
+tools/aes_efuse/aes_efuse
+tools/aes_efuse/aes_efuse_v[0-9]*
+tools/aes_efuse/aes_miu0
+tools/aes_efuse/aes_miu0_v[0-9]*
+tools/aes_efuse/aes_safe_test
+tools/aes_efuse/aes_test_dma
+tools/aes_efuse/ct_direct
+tools/aes_efuse/mi_cipher_test*
+tools/aes_efuse/mi_cipher_mma
+tools/aes_efuse/mi_cipher_ion
+tools/aes_efuse/test_dlopen
+tools/aes_efuse/ota_decrypt*.ko
+tools/aes_efuse/aesdma_test.ko
+tools/aes_efuse/utpa2k.ko
+
+# --- Analysis binary artifacts ---
+analysis/rpmb/tee-supplicant
+analysis/rpmb/libteec.so
+analysis/rpmb/memdump/
+analysis/aesdma/utpa2k.ko
+
+# --- V370 analysis binaries ---
+v370_analysis/adbd/
+v370_analysis/binaries/
+v370_analysis/8733bu.ko
+
+# --- Large tools (pre-built, can be re-downloaded) ---
+tools/dropbearmulti
+tools/magiskboot
+tools/magisk_module_ssh.zip
+
+# --- RPMB tool compiled binaries ---
+tools/rpmb_tool/rpmb_tool
+tools/rpmb_tool/ptrace_rpmb
+tools/rpmb_tool/rpmb_tool_x86
+
+# --- SSH private keys (NEVER commit) ---
+tools/ssh_keys/tv_ed25519
+
+# --- General patterns ---
+*.pyc
+__pycache__/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# --- Firmware images ---
+*.zip.png

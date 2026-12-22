@@ -1,0 +1,563 @@
+[*] kptr_v370 — boot.img extraction + kptr_restrict=0 via init DMA
+[*] Current module addresses: 0x00000000 (kptr_restrict active)
+[*] Opening /dev/mali0...
+[+] Mali version: 11.26
+[*] Opening /system/bin/init...
+[*] init HandlePowerctlMessage[0] = 0x4ff0e92d (expect 0x4ff0e92d)
+[+] Prologue verified OK
+[*] DMA-writing shellcode to init page 0x74 offset 0x948...
+[+] Init page writable at 0xb1e50000
+[+] Shellcode written (336 bytes at page+0x948)
+[+] Re-read confirms shellcode (push.w preserved as first instr)
+[*] Forking monitor child...
+=== kptr_v370 monitor started (pid=2868) ===
+=== kptr_restrict=0 detected at poll 55 (addr=0xde8dc000) ===
+
+=== /proc/modules ===
+8733bu 2629632 0 - Live 0xde8dc000 (O)
+tcl_sim_kb 16384 0 - Live 0xbfdf7000 (P)
+rtk_btusb 49152 0 - Live 0xbf32e000
+cfg80211 507904 1 8733bu, Live 0xde403000
+firmware_class 20480 2 rtk_btusb,cfg80211, Live 0xbf328000
+devnode 16384 0 - Live 0xbf037000
+dtv_driver 2113536 0 [permanent], Live 0xdebb2000 (O)
+mstar_fbdev_mi 40960 0 - Live 0xbf33f000 (O)
+mali_kbase 364544 9 - Live 0xddf01000 (O)
+mik 5517312 3355 dtv_driver,mstar_fbdev_mi, Live 0xdf02c000 (O)
+misck 1003520 1 mik, Live 0xde50c000 (PO)
+mwgifker 110592 1 mik, Live 0xbf158000 (PO)
+xcker 397312 1 mik, Live 0xbfd8b000 (PO)
+hdcp2x 208896 1 xcker, Live 0xbfd57000 (O)
+hdcp1x 65536 1 xcker, Live 0xbf147000 (O)
+utpa2k 10432512 6 mik,misck,mwgifker,xcker,hdcp2x,hdcp1x, Live 0xbf363000 (O)
+libdmdbraslia 69632 0 - Live 0xbf34f000 (O)
+kdrv_alg 1773568 0 - Live 0xbf176000 (PO)
+kdrv_xc 954368 2 utpa2k,kdrv_alg, Live 0xbf05d000 (O)
+kdrv_platform 20480 1 kdrv_alg, Live 0xbf053000 (O)
+phy_ms_usb 24576 0 - Live 0xbf048000
+udc_msb250x 28672 0 - Live 0xbf03c000
+ehci_hcd 65536 1 phy_ms_usb, Live 0xbf026000
+iniparser 28672 3 dtv_driver,mik,misck, Live 0xbf01a000 (O)
+mtk_and 16384 0 - Live 0xbf000000
+
+=== /proc/timer_list ===
+ERROR: cannot open /proc/timer_list: Permission denied
+
+=== /proc/vmallocinfo ===
+0x14edf9e3-0x0f3c3d00   20480 load_module+0xc04/0x29e0 pages=4 vmalloc
+0x0f3c3d00-0x36686f3c   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x115050e4-0x7a9bcc21    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0x7a9bcc21-0xbc31ec67    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0xbc31ec67-0x1f7a2e6f    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0x1f7a2e6f-0xc64f3003   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xc64f3003-0xda2bbdf9   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xda2bbdf9-0x9f23fcd9    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0x9f23fcd9-0xb0d1720f   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xb0d1720f-0x19b6fa82   32768 load_module+0xc04/0x29e0 pages=7 vmalloc
+0x19b6fa82-0x63b3dd0e   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x5dd6dce5-0x7a81ed83   69632 load_module+0xc04/0x29e0 pages=16 vmalloc
+0x7a81ed83-0x662e390e   20480 load_module+0xc04/0x29e0 pages=4 vmalloc
+0x662e390e-0x2abd33d8   32768 load_module+0xc04/0x29e0 pages=7 vmalloc
+0x2abd33d8-0x73d2e7d0   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x6625e1dd-0xa347efd8   28672 load_module+0xc04/0x29e0 pages=6 vmalloc
+0xa347efd8-0xf60c0e62    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0xf60c0e62-0xdecda027    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0xdecda027-0x6b4c5a04   24576 load_module+0xc04/0x29e0 pages=5 vmalloc
+0x6b4c5a04-0x21d62e54    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0x21d62e54-0x6ea7c24f    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0x6ea7c24f-0xd0dcf59b  958464 load_module+0xc04/0x29e0 pages=233 vmalloc
+0xd0dcf59b-0x0b91e661   69632 load_module+0xc04/0x29e0 pages=16 vmalloc
+0x0b91e661-0x809db6f4  114688 load_module+0xc04/0x29e0 pages=27 vmalloc
+0x809db6f4-0xf26ad2a1    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0xf26ad2a1-0x3860a8c8 1777664 load_module+0xc04/0x29e0 pages=433 vmalloc
+0x3860a8c8-0xe2a4cfdd   24576 load_module+0xc04/0x29e0 pages=5 vmalloc
+0xe2a4cfdd-0xa54b55ee   53248 load_module+0xc04/0x29e0 pages=12 vmalloc
+0xa54b55ee-0xe0fc5a77   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x59884666-0x42501ad8   45056 load_module+0xc04/0x29e0 pages=10 vmalloc
+0x42501ad8-0xcf527835   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xcf527835-0xde92001d    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0xde92001d-0x09bb25ac   73728 load_module+0xc04/0x29e0 pages=17 vmalloc
+0x09bb25ac-0x38489c57    8192 bpf_jit_binary_alloc+0x80/0x114 pages=1 vmalloc
+0x38489c57-0x6a869be6 10436608 load_module+0xc04/0x29e0 pages=2547 vmalloc vpages
+0x6a869be6-0xe8ed3673  212992 load_module+0xc04/0x29e0 pages=51 vmalloc
+0xe8ed3673-0x6d6c6ac2  401408 load_module+0xc04/0x29e0 pages=97 vmalloc
+0x6d6c6ac2-0x3c00c8a5   12288 unpurged vm_area
+0x3c00c8a5-0xac7080b0   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xac7080b0-0xaa1ae3ee   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x8231a34a-0x290cb269   20480 load_module+0xc04/0x29e0 pages=4 vmalloc
+0x290cb269-0x3fde9476   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xe4eea390-0xbc76c3d5 16777216 iotable_init+0x0/0xa4 phys=0x2a400000 ioremap
+0x87bd7f4f-0x5e0bcbd8    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0x5e0bcbd8-0xcc36937e    8192 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=1 vmalloc
+0xcc36937e-0x3964fc9d  266240 atomic_pool_init+0x0/0x1b0 user
+0x3964fc9d-0xebcefbed    8192 gen_pool_add_virt+0x34/0xac pages=1 vmalloc
+0xebcefbed-0x90aaf404    8192 chip_board_init+0x2c/0x80 user
+0x90aaf404-0x9652b211    8192 mstar_gpio_drv_probe+0x80/0x5a0 pages=1 vmalloc
+0x9652b211-0x5c4d76ab    8192 mstar_gpio_drv_probe+0x90/0x5a0 pages=1 vmalloc
+0x5c4d76ab-0xab36d0b1    8192 dmam_alloc_coherent+0x100/0x158 user
+0xab36d0b1-0xedd31e0c   24576 lz4_init+0x10/0x30 pages=5 vmalloc
+0xedd31e0c-0x3e5f5efd   24576 lz4_init+0x10/0x30 pages=5 vmalloc
+0x3e5f5efd-0x0a99956c   24576 lz4_init+0x10/0x30 pages=5 vmalloc
+0x0a99956c-0x93507076   24576 lz4_init+0x10/0x30 pages=5 vmalloc
+0x93507076-0x1f71e96f   24576 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=5 vmalloc
+0x1f71e96f-0x5a060863   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0x5a060863-0xb28ecae6   20480 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=4 vmalloc
+0xb28ecae6-0x96e956d3   20480 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=4 vmalloc
+0x96e956d3-0xb18f8fbf   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0xb18f8fbf-0x68fcebb6   12288 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=2 vmalloc
+0x68fcebb6-0x12426b14   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0x12426b14-0xc4437561   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0xc4437561-0x5c6ea2bd   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0x5c6ea2bd-0x097316f2   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0x097316f2-0x35ceb7db   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0x35ceb7db-0x6ef298c1   28672 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=6 vmalloc
+0x6ef298c1-0x62b6ddc2   12288 load_module+0xc04/0x29e0 pages=2 vmalloc
+0x62b6ddc2-0x6bbb6ce3    8192 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=1 vmalloc
+0x6bbb6ce3-0x2722e2bd    8192 _MI_AUDIO_StrResume+0xc4/0x27c [mik] pages=1 vmalloc
+0x2722e2bd-0x79602c33   28672 MI_PM_Init+0x1b4/0x12a8 [mik] pages=6 vmalloc
+0x79602c33-0xad41a1fa    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xad41a1fa-0x296ccf25    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x296ccf25-0x36f724ff    8192 MI_AUDIO_Init+0x16ec/0x184c [mik] pages=1 vmalloc
+0x36f724ff-0x4e6020ac    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x4e6020ac-0xbad085bc    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xbad085bc-0xfd528f55    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xfd528f55-0x7a3bd8e0    8192 MI_DMX_Init+0xa54/0x1538 [mik] pages=1 vmalloc
+0x7a3bd8e0-0x48d1f984    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x48d1f984-0xf4e7b243    8192 MI_DMX_Init+0xac8/0x1538 [mik] pages=1 vmalloc
+0xf4e7b243-0xf4221c74    8192 MI_DMX_Init+0xb90/0x1538 [mik] pages=1 vmalloc
+0xf4221c74-0xed2e30a5    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xed2e30a5-0x2209d7e4   24576 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=5 vmalloc
+0x2209d7e4-0xde03d41a   20480 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=4 vmalloc
+0xde03d41a-0xff988606   12288 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=2 vmalloc
+0xff988606-0x321e754b   24576 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=5 vmalloc
+0x321e754b-0x85088862    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x85088862-0xb669c126   20480 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=4 vmalloc
+0xb669c126-0x51685958    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x51685958-0xdb915540    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xdb915540-0x3fc0da65    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x3fc0da65-0x0f764ba8  266240 pptp_init_module+0x18/0xe8 pages=64 vmalloc
+0x0f764ba8-0xa7f8d9b1   28672 MI_DMX_Init+0xaf0/0x1538 [mik] pages=6 vmalloc
+0xa7f8d9b1-0xabceff90    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xabceff90-0x01e4a7da    8192 gen_pool_add_virt+0x34/0xac pages=1 vmalloc
+0x01e4a7da-0x42d97542    8192 gen_pool_add_virt+0x34/0xac pages=1 vmalloc
+0x42d97542-0xaafec9e0   49152 __deflate_init+0x9c/0xfc pages=11 vmalloc
+0xaafec9e0-0x6591f2c5   65536 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=15 vmalloc
+0x6591f2c5-0x751b5ef2    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x751b5ef2-0xd362f9be    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0xd362f9be-0xd2acd2c2    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0xd2acd2c2-0xd4c76c1f    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0xd4c76c1f-0xf559cffe    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0xf559cffe-0x25440f0c    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0x25440f0c-0xcce93774    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xcce93774-0x09246a2d    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x09246a2d-0xfa250628    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xfa250628-0x618c18b0    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0x618c18b0-0x62618cfc    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x62618cfc-0x076ff56b    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x076ff56b-0xd639d8ae    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xd639d8ae-0xe175b3e1    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0xe175b3e1-0x9f819ad3    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x1c64e64c-0x7a2aa2c2 4198400 memremap+0xb0/0x348 phys=0x5fb00000 ioremap
+0x7a2aa2c2-0x1312d0e2  274432 __deflate_init+0x20/0xfc pages=66 vmalloc
+0x1312d0e2-0xdde3b2ae    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xdde3b2ae-0x0b4d02dc    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x0b4d02dc-0xb4a60642    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0xb4a60642-0xe75e3031    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xe75e3031-0x572e7c3e    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x572e7c3e-0xc5d52567    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xc5d52567-0xb1922637    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0xb1922637-0x114c9eae    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x114c9eae-0x02a43286    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x02a43286-0x11daff51    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x11daff51-0xb73c3c65    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xb73c3c65-0xd259f8ef    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xd259f8ef-0x75c66a50    8192 MI_TSIO_Init+0x254/0x66c [mik] pages=1 vmalloc
+0x75c66a50-0xccb2678a    8192 MI_TSIO_Init+0x304/0x66c [mik] pages=1 vmalloc
+0xccb2678a-0x61199884    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0x61199884-0xc82ffff3    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xc82ffff3-0x0c33fa93    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x0c33fa93-0x2654a6a8    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x2654a6a8-0xd5b90758    8192 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x20000000 ioremap
+0xd5b90758-0x9f26d7ee   36864 MI_DMX_Init+0xc80/0x1538 [mik] pages=8 vmalloc
+0x9f26d7ee-0x49b3a59f    8192 mi_tsio_Open+0x258/0x674 [mik] pages=1 vmalloc
+0x49b3a59f-0x2e02891d    8192 mi_tsio_Open+0x258/0x674 [mik] pages=1 vmalloc
+0x02db5153-0x4f93efee    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0x4f93efee-0x260acfc4    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x260acfc4-0x79f37fda    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x79f37fda-0xc947ddf4    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xc947ddf4-0xaf82f0ef 1052672 mstar_emac_drv_probe+0x178/0x534 phys=0x40800000 ioremap
+0xaf82f0ef-0x57ac2c07  368640 load_module+0xc04/0x29e0 pages=89 vmalloc
+0x57ac2c07-0x977532ba   77824 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=18 vmalloc
+0x977532ba-0x3bd905dc  135168 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=32 vmalloc
+0x3bd905dc-0x8e85059b    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x8e85059b-0x9d7a9ce8   36864 MI_DMX_Init+0xc80/0x1538 [mik] pages=8 vmalloc
+0x9d7a9ce8-0xaeb60193   12288 MI_VMON_Init+0x51c/0x12d0 [mik] pages=2 vmalloc
+0xaeb60193-0xb02ac739    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xb02ac739-0xf7618451  135168 lzo_init+0x40/0x8c pages=32 vmalloc
+0xf7618451-0xcba3096b  135168 lzo_init+0x54/0x8c pages=32 vmalloc
+0xcba3096b-0x606fbf84    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0x606fbf84-0x3a1bf7db    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x3a1bf7db-0x50ccb10d    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0x50ccb10d-0xb77bb9bc    8192 alloc_buffer+0x88/0x10c pages=1 vmalloc
+0xb77bb9bc-0x826b9800  135168 lzo_init+0x40/0x8c pages=32 vmalloc
+0x826b9800-0xf0da4b92  135168 lzo_init+0x54/0x8c pages=32 vmalloc
+0xf0da4b92-0xed362a47   36864 MI_DMX_Init+0xc80/0x1538 [mik] pages=8 vmalloc
+0xed362a47-0xcfdc267c   36864 MI_DMX_Init+0xc80/0x1538 [mik] pages=8 vmalloc
+0xcfdc267c-0x9f09122d    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x9f09122d-0x2043f9a4   16384 n_tty_open+0x10/0xa0 pages=3 vmalloc
+0x2043f9a4-0x92ba8d8e   36864 MI_DMX_Init+0xc80/0x1538 [mik] pages=8 vmalloc
+0x92ba8d8e-0x06333d94   12288 MI_VMON_Init+0x51c/0x12d0 [mik] pages=2 vmalloc
+0xccc177d0-0x5587e7e6    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0x5587e7e6-0xf534807f    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0xf534807f-0x5b34a69e    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x5b34a69e-0x3425f2e7    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0x3425f2e7-0x2409d9b6   12288 MI_VMON_Init+0x51c/0x12d0 [mik] pages=2 vmalloc
+0x2409d9b6-0x07287ae1    8192 dm_table_create+0x90/0xe4 pages=1 vmalloc
+0x07287ae1-0x597ea650   57344 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=13 vmalloc
+0x597ea650-0x82ee8c54   65536 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=15 vmalloc
+0x82ee8c54-0xdb628cc9   12288 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=2 vmalloc
+0xdb628cc9-0x2411a170   36864 MTGDMX_Init+0x564/0x8c8 [dtv_driver] pages=8 vmalloc
+0x2411a170-0x8b76c73c   40960 htab_map_alloc+0x280/0x488 pages=9 vmalloc
+0x8b76c73c-0x13422728   40960 htab_map_alloc+0x280/0x488 pages=9 vmalloc
+0x13422728-0x58cf35eb   49152 htab_map_alloc+0x280/0x488 pages=11 vmalloc
+0x58cf35eb-0xfc76d390   90112 htab_map_alloc+0x280/0x488 pages=21 vmalloc
+0xfc76d390-0x7eee3b72    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x7eee3b72-0xaf9d4047    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xaf9d4047-0x2c7fa610   12288 MI_VMON_Init+0x878/0x12d0 [mik] pages=2 vmalloc
+0x2c7fa610-0x98eceebb    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x98eceebb-0xd642925b    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xd642925b-0x7b0e943e    8192 MI_SVP_Init+0x334/0x654 [mik] pages=1 vmalloc
+0x7b0e943e-0x45d06f41    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x45d06f41-0x0241be1e    8192 MI_SVP_Init+0x334/0x654 [mik] pages=1 vmalloc
+0x0241be1e-0x418338d4    8192 MI_SVP_Init+0x334/0x654 [mik] pages=1 vmalloc
+0x418338d4-0x1d24faac    8192 MI_SVP_Init+0x334/0x654 [mik] pages=1 vmalloc
+0x1d24faac-0x82d4e5a2    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0x82d4e5a2-0x7a6910bc    8192 unpurged vm_area
+0x7a6910bc-0xa68924cf    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xa68924cf-0x747e8862    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x747e8862-0xdf3d8c42   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xdf3d8c42-0x76fba479    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x76fba479-0x46de9022   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x46de9022-0xc65543e6    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xc65543e6-0x20ecebc9    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x20ecebc9-0x2ef7e8ef  135168 htab_map_alloc+0x1f8/0x488 pages=32 vmalloc
+0x2ef7e8ef-0x01944ede  405504 htab_map_alloc+0x280/0x488 pages=98 vmalloc
+0x01944ede-0x12908150   86016 htab_map_alloc+0x280/0x488 pages=20 vmalloc
+0x12908150-0xa92289a4  135168 htab_map_alloc+0x1f8/0x488 pages=32 vmalloc
+0xa92289a4-0x26c95046  647168 htab_map_alloc+0x280/0x488 pages=157 vmalloc
+0x26c95046-0xa27df9f8   69632 htab_map_alloc+0x1f8/0x488 pages=16 vmalloc
+0xa27df9f8-0x3b9bb576  364544 htab_map_alloc+0x280/0x488 pages=88 vmalloc
+0x3b9bb576-0xf3659458   69632 htab_map_alloc+0x1f8/0x488 pages=16 vmalloc
+0xf3659458-0x4289efa3  364544 htab_map_alloc+0x280/0x488 pages=88 vmalloc
+0x4289efa3-0x708ef7bb   69632 htab_map_alloc+0x280/0x488 pages=16 vmalloc
+0x708ef7bb-0xe1a7ec56   86016 htab_map_alloc+0x280/0x488 pages=20 vmalloc
+0xe1a7ec56-0xf9cd0988   53248 htab_map_alloc+0x280/0x488 pages=12 vmalloc
+0xf9cd0988-0x4fb1b5fa   86016 htab_map_alloc+0x280/0x488 pages=20 vmalloc
+0x4fb1b5fa-0x645e2d3a    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x645e2d3a-0xdff0118d   69632 MTGDMX_Init+0x5b4/0x8c8 [dtv_driver] pages=16 vmalloc
+0xdff0118d-0x0518c4fd   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x0518c4fd-0xdc7522e7    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xdc7522e7-0x9aa8a135   57344 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=13 vmalloc
+0x9aa8a135-0xaaf861af   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xaaf861af-0xfc0e53c0    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xfc0e53c0-0x2728ac87    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x2728ac87-0xe82a5873   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xe39b18fb-0x8762aae7    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x8762aae7-0x93e11442    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x93e11442-0x3e5e822d    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x3e5e822d-0x91ea26e3    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x91ea26e3-0x2e46a436   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x69a9c6f8-0xb30fc5f2    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xb30fc5f2-0xf60378ab    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xf60378ab-0x7316714c   12288 disksize_store+0x84/0x2f8 pages=2 vmalloc
+0x3f37aba9-0xac6e4953    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xac6e4953-0xe5680f49   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x54527808-0x8f2faf66    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x8f2faf66-0x853e5b2e   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xada657a5-0xe048aeab    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xe048aeab-0x8a08a72d    8192 swap_cgroup_swapon+0x30/0x130 pages=1 vmalloc
+0x8a08a72d-0x4cb339e9    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x4cb339e9-0x2e50f499    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x2e50f499-0xf1addd55   20480 MI_WDT_Init+0x298/0x4fc [mik] pages=4 vmalloc
+0xf1addd55-0x5e2e971f    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x5e2e971f-0xbb2f04e6    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xbb2f04e6-0x4ec33c13   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x4ec33c13-0x1d1492c3    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xbb8fa774-0x577ffb35    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x577ffb35-0x59d7029f    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0x59d7029f-0x0de6c724    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x0de6c724-0x6150adc0    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x6150adc0-0xc747faca  118784 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=28 vmalloc
+0xc747faca-0xd3dd0c5e   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xd3dd0c5e-0x9a71c1af    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x9a71c1af-0x9452976d   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x9452976d-0x1f7a6754    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x1f7a6754-0x96ba3a5c    8192 dma_pool_alloc+0x184/0x2c0 user
+0x96ba3a5c-0x6bfea7ce    8192 dma_pool_alloc+0x184/0x2c0 user
+0x6bfea7ce-0x1b9557d0    8192 ehci_setup+0x2dc/0x6d4 [ehci_hcd] user
+0x1b9557d0-0xda044549    8192 dma_pool_alloc+0x184/0x2c0 user
+0xda044549-0x0a6ee488    8192 dma_pool_alloc+0x184/0x2c0 user
+0x0a6ee488-0x40f91969    8192 ehci_setup+0x2dc/0x6d4 [ehci_hcd] user
+0x40f91969-0xbecc87dc    8192 dma_pool_alloc+0x184/0x2c0 user
+0xbecc87dc-0x0eb215f3    8192 dma_pool_alloc+0x184/0x2c0 user
+0x0eb215f3-0x3b5b6e21    8192 ehci_setup+0x2dc/0x6d4 [ehci_hcd] user
+0x3b5b6e21-0x5fa2bdb0  512000 load_module+0xc04/0x29e0 pages=124 vmalloc
+0x5fa2bdb0-0x7313827e   98304 kbase_create_context+0x38/0x154 [mali_kbase] pages=23 vmalloc
+0x7313827e-0x22176919  208896 sys_swapon+0x6c0/0xf44 pages=50 vmalloc
+0x22176919-0xa051aff5    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xa051aff5-0xeabb3bf1   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xeabb3bf1-0x10fbd525   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x10fbd525-0xf0f41d60    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xf0f41d60-0x11889ddc    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x11889ddc-0x8d3ee086    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x8d3ee086-0xd2a1dee2   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xd2a1dee2-0x753f7440    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x753f7440-0x14f8e75a   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x14f8e75a-0x926415ae    8192 unpurged vm_area
+0x926415ae-0xd74b454a    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xd74b454a-0x8c45f1d2    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x8c45f1d2-0x14864153   12288 unpurged vm_area
+0x14864153-0x9db55781    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x9db55781-0xde7bae4c   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xde7bae4c-0x7decb668   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x7decb668-0x0c52dae9   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x0c52dae9-0x555c6f53    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x555c6f53-0x1c4d7f58   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x1c4d7f58-0xea597d67   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xea597d67-0x58e71f15   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x58e71f15-0x4f4b0ac5    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x4f4b0ac5-0x2aadf6fe    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x2aadf6fe-0xcd2a4a30    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xcd2a4a30-0x06dfae03    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x06dfae03-0xee267f8c   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0xdb48111d-0x7acdcd6f 1007616 load_module+0xc04/0x29e0 pages=245 vmalloc
+0x7acdcd6f-0x2fb11d81  266240 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=64 vmalloc
+0x2fb11d81-0x6b41494b   98304 kbase_create_context+0x38/0x154 [mali_kbase] pages=23 vmalloc
+0x6b41494b-0xa5a3ed44   57344 XC_FuncParamMemInit+0xc/0xc8 [kdrv_xc] pages=13 vmalloc
+0xa5a3ed44-0xbee03365  339968 KDrv_XC_Debug_SetCfdFireMethod+0x4028/0x5f24 [kdrv_xc] pages=82 vmalloc
+0xbee03365-0x8dfc2853   16384 KDrv_XC_Debug_SetCfdFireMethod+0x3b04/0x5f24 [kdrv_xc] pages=3 vmalloc
+0x8dfc2853-0x1caf4df0   16384 KDrv_XC_Debug_SetCfdFireMethod+0x3b04/0x5f24 [kdrv_xc] pages=3 vmalloc
+0x1caf4df0-0xb0093b02   16384 KDrv_XC_Debug_SetCfdFireMethod+0x3b04/0x5f24 [kdrv_xc] pages=3 vmalloc
+0xb0093b02-0x89fcb6d9   16384 KDrv_XC_Debug_SetCfdFireMethod+0x3b04/0x5f24 [kdrv_xc] pages=3 vmalloc
+0x89fcb6d9-0xfe95e4fa   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xfe95e4fa-0xda5d4b6c   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xda5d4b6c-0xe6e87f3e   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xe6e87f3e-0xa59420e4   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xa59420e4-0x86504039   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x86504039-0xcadf7afa   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xcadf7afa-0x30e4a563   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x30e4a563-0x8c4f128d   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x8c4f128d-0x3990d27b   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x3990d27b-0x6aea2aab   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x6aea2aab-0x4712f3c8   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x4712f3c8-0x93782117   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x93782117-0xc9c65de5   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xc9c65de5-0x90c046c3   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x90c046c3-0x235e4dd6   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x235e4dd6-0xee685c71   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xee685c71-0x01bba3ce   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x01bba3ce-0x4f6a9350   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x4f6a9350-0xccfcf56a   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xccfcf56a-0x1560163b   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x1560163b-0x12277032   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x12277032-0x355b8bb8   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x355b8bb8-0x2ecb2914   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x2ecb2914-0xe0401337   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xe0401337-0xe6dde6c8   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xe6dde6c8-0xec8393ab   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xec8393ab-0xe81d75e7   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xe81d75e7-0xf405a71f   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0xf405a71f-0x702b2580   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x702b2580-0x29828028   12288 KDrv_XC_Init+0x4a4/0xf04 [kdrv_xc] pages=2 vmalloc
+0x29828028-0xa5b615a1   12288 kbase_mem_alloc+0x1f0/0x878 [mali_kbase] pages=2 vmalloc
+0xa5b615a1-0x7d7966df   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0xc691c2b8-0x85226fea   24576 mi_sys_CfgLoadInfo+0x7b8/0x1d84 [mik] pages=5 vmalloc
+0x85226fea-0x1913ed80  401408 kbase_timeline_init+0x3c/0x110 [mali_kbase] pages=97 vmalloc
+0x1913ed80-0x49a004d9 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x49a004d9-0x0c73a729   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0x0c73a729-0x898231ba   24576 kbase_mem_alloc+0x1f0/0x878 [mali_kbase] pages=5 vmalloc
+0xd96c3fe3-0x45e6891c    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x45e6891c-0x1727b6d4   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0x1727b6d4-0xa2d075cb   32768 Mdrv_Alg_FuncParamMemInit+0x14/0xb8 [kdrv_alg] pages=7 vmalloc
+0xa2d075cb-0x32a61ad3  200704 MDrv_Alg_MemInit+0x1c/0x98 [kdrv_alg] pages=48 vmalloc
+0x32a61ad3-0x532fc34e 2633728 load_module+0xc04/0x29e0 pages=642 vmalloc
+0x532fc34e-0x89a5ee90  118784 _rtw_zvmalloc+0xc/0x30 [8733bu] pages=28 vmalloc
+0x89a5ee90-0xdb0e1a74   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0xdb0e1a74-0x2ab5e6b1   24576 kbase_mem_alloc+0x1f0/0x878 [mali_kbase] pages=5 vmalloc
+0x2ab5e6b1-0x9e616356   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0x9e616356-0xc339f39c   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0x574330b1-0xc286bed5   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0xc286bed5-0x353abdc1   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x9071d15a-0xa42f5226    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xa42f5226-0x562b4482   73728 kbase_mem_alloc+0x1f0/0x878 [mali_kbase] pages=17 vmalloc
+0x562b4482-0x92276a90   12288 kbase_mem_alloc+0x1f0/0x878 [mali_kbase] pages=2 vmalloc
+0x92276a90-0xbcc00089   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xbcc00089-0x03287282    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xc147631c-0xa8dab2ac 2117632 load_module+0xc04/0x29e0 pages=516 vmalloc
+0xa8dab2ac-0xc8de029d 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xc8de029d-0xdf2bab1d 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xdf2bab1d-0xc59e8c9d   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0xc59e8c9d-0xe841713f    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0xe841713f-0x35f18eb6   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x35f18eb6-0x214ca8b9    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x214ca8b9-0x9967130d   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x5b6ccc37-0x8075d9fd    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x8075d9fd-0x86dc38bc   98304 kbase_create_context+0x38/0x154 [mali_kbase] pages=23 vmalloc
+0x86dc38bc-0x9cf0025b   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x9cf0025b-0x2e5dbdc1   12288 bpf_jit_binary_alloc+0x80/0x114 pages=2 vmalloc
+0x057287ff-0x8ddb0ba1    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x8ddb0ba1-0x385bb9f1   73728 kbase_mem_alloc+0x1f0/0x878 [mali_kbase] pages=17 vmalloc
+0xc0cc30cb-0x7d03b75c 5521408 load_module+0xc04/0x29e0 pages=1347 vmalloc vpages
+0x7803f078-0xd031dd12   16384 load_module+0xc04/0x29e0 pages=3 vmalloc
+0xd031dd12-0xf0fb4e8f 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xf0fb4e8f-0xfed57ca3 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xfed57ca3-0xf1f91564 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xf1f91564-0xe310d3b4 4919296 disksize_store+0x84/0x2f8 pages=1200 vmalloc vpages
+0xe310d3b4-0xdca666b5 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xdca666b5-0x80561d01 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x80561d01-0x4df0fed6 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x4df0fed6-0xcf3e6a42 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x5e487c44-0x186e6e12    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x186e6e12-0xb90f4e72    8192 _PNL_CUST_Get_AutoPgamma_data+0x404/0x4dc pages=1 vmalloc
+0xb90f4e72-0x9f78dcfd 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xbc576856-0x5c59eb4b    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x5c59eb4b-0x5e3007c9   98304 kbase_create_context+0x38/0x154 [mali_kbase] pages=23 vmalloc
+0x5e3007c9-0x7a8495d7    8192 MI_AOUT_Init+0x4ac/0x10a4 [mik] pages=1 vmalloc
+0x7a8495d7-0x240e3c71    8192 _MI_AOUT_AmpInit+0x80/0x1e8 [mik] pages=1 vmalloc
+0x240e3c71-0xa89de923    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x49a8f0a1-0x8d9cc93c    8192 MI_AOUT_Init+0x980/0x10a4 [mik] pages=1 vmalloc
+0x8d9cc93c-0x88ba0d62    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x88ba0d62-0x954cf668 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x954cf668-0x6cbfcede 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x6cbfcede-0x24f020ab 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x5224f573-0x0f107f5f    8192 MI_SAR_Open+0x598/0xa84 [mik] pages=1 vmalloc
+0x0f107f5f-0x6e35b9c7    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x02b52cd0-0xec8c27e9    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0xec8c27e9-0xaf6f9490    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0xaf6f9490-0x7cd7b889   20480 MI_GPIO_Init+0x2cc/0x638 [mik] pages=4 vmalloc
+0x7cd7b889-0xd73429d7    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x3d8ffba1-0x61e1bcc7  786432 _MI_SYS_CFG_Show_Timestamp+0x710/0xbe9c [mik] pages=191 vmalloc
+0x504b4ae2-0x17a63b76   12288 MI_EXTIN_Init+0x510/0xd04 [mik] pages=2 vmalloc
+0x17a63b76-0x270e3610    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x3492cb61-0x9d68e327    8192 _MI_SYS_CFG_Show_Timestamp+0x3c04/0xbe9c [mik] pages=1 vmalloc
+0xdeff6e7b-0x0444007d    8192 _MI_SYS_Cfg_Customer+0x7cdc/0x91d4 [mik] pages=1 vmalloc
+0xfd691391-0x1f659047    8192 _MI_SYS_Cfg_Customer+0x7cf0/0x91d4 [mik] pages=1 vmalloc
+0x69b6b2d3-0xf75a0c27    8192 _MI_SYS_Cfg_Customer+0x7d04/0x91d4 [mik] pages=1 vmalloc
+0xdfa6b0a7-0xcee56e30   45056 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=10 vmalloc
+0xcee56e30-0x635f3d98    8192 MI_IMGDEC_Init+0x140/0x1b0 [mik] pages=1 vmalloc
+0x81b9b30d-0xa8b81af6    8192 mi_tsr_Init+0x1f4/0x534 [mik] pages=1 vmalloc
+0xa8b81af6-0xe0501578    8192 mi_tsr_Init+0x260/0x534 [mik] pages=1 vmalloc
+0xe0501578-0xf20d6868    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xfd3a5534-0xb76efc26   12288 MI_AOUT_Open+0x224/0x19f0 [mik] pages=2 vmalloc
+0xf2d96f67-0xe12a2f73   12288 MI_AOUT_Open+0x7d8/0x19f0 [mik] pages=2 vmalloc
+0xe12a2f73-0xc500e8cc    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xc500e8cc-0xf6dd37b7    8192 MI_OSD_LayerCreate+0x1038/0x1980 [mik] pages=1 vmalloc
+0xf6dd37b7-0xa04938db   12288 MI_AOUT_Open+0x224/0x19f0 [mik] pages=2 vmalloc
+0x8f0d9d50-0x8c43c176   12288 MI_AOUT_Open+0x224/0x19f0 [mik] pages=2 vmalloc
+0xc6f95929-0x284ba7c8   12288 MI_AOUT_Open+0x224/0x19f0 [mik] pages=2 vmalloc
+0x8d6dbbd4-0xd068274b   12288 MI_AOUT_Open+0x224/0x19f0 [mik] pages=2 vmalloc
+0x5079cf0d-0x6416be57   12288 MI_AOUT_Open+0x224/0x19f0 [mik] pages=2 vmalloc
+0xfdab1015-0x92b8c984   12288 MI_AOUT_Open+0x224/0x19f0 [mik] pages=2 vmalloc
+0x77d22d09-0x18bdbbba   98304 kbase_create_context+0x38/0x154 [mali_kbase] pages=23 vmalloc
+0x642eb4cb-0x358131f2    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0x358131f2-0x236ee196    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0x236ee196-0x04b61220    8192 MI_AEXTIN_Open+0x29c/0xbc0 [mik] pages=1 vmalloc
+0x04b61220-0x7af97626    8192 MI_CEC_Open+0xb38/0x1374 [mik] pages=1 vmalloc
+0x7af97626-0x8b806a4b    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xddfceafc-0x817e037a    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x04dd2362-0x351d075d   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0xc8633869-0xd8b5b4ca   12288 kbase_mem_import+0x578/0xcf8 [mali_kbase] pages=2 vmalloc
+0xd0186528-0x6140b3c8    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xbb1062ed-0x36826872    8192 mi_sys_MmapParseStart+0x50/0xc78 [mik] pages=1 vmalloc
+0x36826872-0x3fa9f0d2   16384 mi_sys_MmapParseStart+0x5c/0xc78 [mik] pages=3 vmalloc
+0x19e1496a-0x10dd6e80 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x10dd6e80-0x7305c6db 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0xae5b72ad-0x1e093f28   16384 MI_SYS_Init+0x73c/0x2478 [mik] pages=3 vmalloc
+0x13ccc984-0x718879ee    8192 MI_SYS_Init+0x171c/0x2478 [mik] pages=1 vmalloc
+0xa0c1d0e8-0xcf6cea10    8192 Open_bandwidthtable_Bin+0x88/0x17c [utpa2k] pages=1 vmalloc
+0xcf6cea10-0xed5decb0   69632 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x20010000 ioremap
+0x0cdeb808-0x5c12d663   69632 MsOS_MPool_Remove_PA2VARange+0x218/0x410 [utpa2k] phys=0x40b01000 ioremap
+0x385335ff-0x8b9fbeb1  528384 MsOS_MPool_Remove_PA2VARange+0x218/0x410 [utpa2k] phys=0x40901000 ioremap
+0xf5f55294-0x50467e77    8192 MI_TUNER_Init+0x39c/0x23d4 [mik] pages=1 vmalloc
+0x50467e77-0x01e71316    8192 MI_TUNER_Init+0x64c/0x23d4 [mik] pages=1 vmalloc
+0x4a5def6c-0x4ec92cc2   12288 MI_TUNER_Init+0x1e18/0x23d4 [mik] pages=2 vmalloc
+0x4ec92cc2-0xc9d38332    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x986837b7-0x7817108f    8192 bpf_prog_alloc+0x40/0xe8 pages=1 vmalloc
+0x7817108f-0xa4af1ee8  135168 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x98598d00-0xf045706d   16384 MApi_PNL_TCONMAP_DumpTable_U2+0x1c0/0x648 [utpa2k] pages=3 vmalloc
+0x0383f0ea-0x702272b5   36864 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=8 vmalloc
+0x912bc6a0-0x6e950bca   65536 MHal_XC_SetVRAddress+0x74/0x1d4 [kdrv_xc] phys=0x4261c000 ioremap
+0x6e950bca-0x9811d6c8  131072 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=31 vmalloc
+0x9811d6c8-0xc4525b19   32768 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=7 vmalloc
+0xc4525b19-0xbc3e7edb    8192 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=1 vmalloc
+0xbc3e7edb-0xda61f757   20480 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=4 vmalloc
+0x1b098d8d-0x0fea2a6a 1839104 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x20040000 ioremap
+0x0fea2a6a-0xc22095bb  122880 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=29 vmalloc
+0xc22095bb-0x1437fb8f   36864 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=8 vmalloc
+0x7f302697-0xbb435d6a   12288 _KDrv_XC_HandlerHSETimerQWork+0x470/0x190c [kdrv_xc] pages=2 vmalloc
+0xa78b9c05-0x217c34e0   32768 KDrv_XC_CFDControl+0x6240/0x9418 [kdrv_xc] pages=7 vmalloc
+0x217c34e0-0xc98bf70e    8192 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x4267c000 ioremap
+0xc98bf70e-0x51442f34 1576960 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x40981000 ioremap
+0x51442f34-0x3d440a16  434176 Open_PQ_Bin+0x90/0x1b4 [utpa2k] pages=105 vmalloc
+0xb016abaf-0x95821199   32768 KDrv_XC_CFDControl+0x6240/0x9418 [kdrv_xc] pages=7 vmalloc
+0x950a5231-0x37375062   16384 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x4267a000 ioremap
+0x37375062-0xee6593dc 4620288 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x42120000 ioremap
+0xee6593dc-0xb6914960   12288 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x4267c000 ioremap
+0x8b23232b-0xc74cea71   20480 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x4267d000 ioremap
+0xb1db94e6-0x1c02c74f   12288 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x42680000 ioremap
+0x1c02c74f-0x389f924f    8192 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x42681000 ioremap
+0x6134daf9-0xc1e2d637   16384 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x42681000 ioremap
+0xc1e2d637-0x643115d3    8192 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x42683000 ioremap
+0x643115d3-0xcf9c0645    8192 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x42683000 ioremap
+0xcf9c0645-0xe0305edf 4198400 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x42d00000 ioremap
+0xe4a06a2c-0x4da0be79   12288 Shm_Init+0x90/0x578 [kdrv_xc] phys=0x43321000 ioremap
+0x5adcabb0-0x9ce8ae5a   12288 Shm_Init+0x294/0x578 [kdrv_xc] phys=0x43321000 ioremap
+0x9ce8ae5a-0xfb87e2b2    8192 MHal_XC_SetMemoryAddress+0x138/0x458 [kdrv_xc] phys=0x4262b000 ioremap
+0xbeb0876f-0x042bb493   20480 KHal_XC_SetHdmiShmInfo+0x124/0x640 [kdrv_xc] phys=0x42638000 ioremap
+0x042bb493-0xb2d2bbea    8192 MApi_UCD_Init+0x28c/0x4bc [kdrv_alg] phys=0x4262c000 ioremap
+0x77227eea-0x272475bd   20480 KHal_XC_SetHdmiShmInfo+0x340/0x640 [kdrv_xc] phys=0x42638000 ioremap
+0x272475bd-0xf7f2b927   20480 KHal_XC_AllocEmpBuffer+0x28/0x68 [kdrv_xc] pages=4 vmalloc
+0x473815c2-0x71c46bfa  135168 _PA2VA+0x80/0x1c4 [kdrv_xc] phys=0x20040000 ioremap
+0x3fe81737-0x40ccdceb   12288 MApi_UCD_Init+0x2b4/0x4bc [kdrv_alg] phys=0x4262c000 ioremap
+0x213d85a3-0x2076c571   12288 MApi_UCD_Init+0x2d8/0x4bc [kdrv_alg] phys=0x4262d000 ioremap
+0x3d434715-0x8c1e132c   69632 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x4263c000 ioremap
+0x4695afe0-0x91eac49f   12288 MApi_UCD_Init+0x300/0x4bc [kdrv_alg] phys=0x4262e000 ioremap
+0x1f11b6b3-0x2b9bf41f   16384 MsOS_SHM_GetId+0x138/0x1d8 [utpa2k] pages=3 vmalloc
+0xdcbdd3dd-0xa6470089   12288 _MI_DISP_CreateEventHandlerTask+0x64/0x294 [mik] pages=2 vmalloc
+0xa6470089-0x02a31ed8    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x02a31ed8-0x362a6457 18878464 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x40b11000 ioremap
+0x362a6457-0x24792f24   12288 _MI_DISP_CreatePQDelayTask+0x64/0x284 [mik] pages=2 vmalloc
+0x24792f24-0x7e3bbb25    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0x7e3bbb25-0xf98b9535    8192 MI_OS_CreateTask+0x6c/0x1e4 [mik] pages=1 vmalloc
+0xf98b9535-0x1c5d4ce4    8192 mi_util_callback_AddNode+0x28/0xd8 [mik] pages=1 vmalloc
+0xb0dce576-0x048154cd    8192 _MI_OSD_EventQueueTask+0x37c/0x82c [mik] pages=1 vmalloc
+0x048154cd-0xc374d795    8192 _MI_OSD_EventQueueTask+0x51c/0x82c [mik] pages=1 vmalloc
+0xc374d795-0xb87c5f6e   69632 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x4266b000 ioremap
+0xb87c5f6e-0x8cf152dd   77824 _MI_OSD_EventQueueTask+0x758/0x82c [mik] pages=18 vmalloc
+0xf4284399-0x7fbc4148  139264 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x4264b000 ioremap
+0x4c671dc3-0x69074bc4 4198400 MsOS_MPool_Remove_PA2VARange+0x218/0x410 [utpa2k] phys=0x41d11000 ioremap
+0xe2ef69f3-0xd7041633    8192 MI_OSD_Init+0x9b4/0xba4 [mik] pages=1 vmalloc
+0xd7041633-0x8d82c098    8192 MI_DSC_Init+0x380/0x934 [mik] pages=1 vmalloc
+0x8d82c098-0xd4945a93   16384 MI_DSC_Init+0x50c/0x934 [mik] pages=3 vmalloc
+0xd4945a93-0xb9c5bc4e    8192 MI_DSC_Init+0x620/0x934 [mik] pages=1 vmalloc
+0xaae74b10-0xd6796573 7725056 MsOS_MPool_Remove_PA2VARange+0x1b0/0x410 [utpa2k] phys=0x425a0000 ioremap
+0xd6796573-0xe4621d1c 1044480 sbinder_alloc_mmap_handler+0x38/0x1ec vmalloc
+0x75182b88-0x338365d9  503808 KHal_XC_ConfigAutoDownload+0xf5c/0x1138 [kdrv_xc] phys=0x42683000 ioremap
+0x19f5ceaf-0xb8e52afa 4194304 iotable_init+0x0/0xa4 phys=0x1f000000 ioremap
+0xb8e52afa-0xe0fb9e8c   32768 iotable_init+0x0/0xa4 phys=0x16000000 ioremap
+0xe0fb9e8c-0x67e2bb30    4096 iotable_init+0x0/0xa4 phys=0x15000000 ioremap
+0x97657009-0xc3c70bad 2097152 iotable_init+0x0/0xa4 phys=0x1f600000 ioremap
+0xaa8a89ed-0x64c47bf1  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0x64c47bf1-0x54162086  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0x54162086-0xa9dde304  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0xa9dde304-0xf4a7581c  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0xf4a7581c-0x843a9786  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0x843a9786-0x4d4b4d87  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0x4d4b4d87-0x4ef2b062  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0x4ef2b062-0xf3b7daee  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+0xf3b7daee-0x655770df  278528 pcpu_get_vm_areas+0x0/0x5e0 vmalloc
+
+=== Copying boot.img ===
+Copied 32505856 bytes to /data/local/tmp/boot.img
+
+=== DONE ===

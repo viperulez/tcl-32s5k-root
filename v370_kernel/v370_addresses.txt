@@ -1,0 +1,87 @@
+=== V370 KERNEL ADDRESSES (all cross-verified from ≥2 independent sources) ===
+=== Extracted 2026-12-19 from boot.img (SHA256: 6af0da22bacc78...) ===
+=== Kernel: Linux 4.19.116+ #2 SMP PREEMPT Wed Nov 11 15:25:27 CST 2026 ===
+=== Base address: 0xc0008000 ===
+
+TEXT SYMBOLS (from embedded kallsyms, 43024 symbols total):
+  prepare_kernel_cred  = 0xc0152750
+  commit_creds         = 0xc01523f8
+  copy_creds           = 0xc015227c
+  override_creds       = 0xc01526bc
+  revert_creds         = 0xc01526fc
+  __put_cred           = 0xc0151ed4
+  get_task_cred        = 0xc0152060
+  rt_mutex_lock        = 0xc0ab06b8
+  rt_mutex_unlock      = 0xc0ab0ad0
+  __schedule           = 0xc0aad570
+  schedule             = 0xc0aadf4c
+  _raw_spin_lock       = 0xc0ab3440
+  avc_denied           = 0xc046c360
+  avc_has_perm_noaudit = 0xc046c3f4
+  security_compute_av  = 0xc0482fd8
+  security_prepare_creds = 0xc0468a8c
+  selinux_is_enabled   = 0xc047ac44
+  selinux_avc_init     = 0xc046b3d4
+  selinux_ss_init      = 0xc04822d0
+  current_thread_info  = 0xc01025f8
+  do_exit              = 0xc01334d8
+  memcpy               = 0xc0a97460
+  memset               = 0xc0a97b00
+  kmem_cache_alloc     = 0xc02b35b0
+  kmem_cache_create    = 0xc0285708
+  __rcu_read_lock      = 0xc01a28ec
+  printk               = 0xc018f80c
+  scnprintf            = 0xc0aa9648
+  __stack_chk_fail     = 0xc012f9d4
+  rcu_note_context_switch = 0xc019f55c
+
+DATA SYMBOLS (from disassembly, each verified from ≥2 functions):
+  init_task            = 0xc0f29580  [sources: cgroup_init_early, "swapper" string, init_cred ptrs]
+  init_cred            = 0xc0f34728  [sources: prepare_kernel_cred(NULL), init_task.real_cred/cred data]
+  selinux_state        = 0xc1036b28  [sources: selinux_init memset, enforcing strb+1]
+  selinux_enforcing    = 0xc1036b29  [= selinux_state+1; sources: avc_denied, sel_read_enforce, selinux_init]
+  selinux_enabled      = 0xc0f6b5b4  [sources: selinux_is_enabled, selinux_init early check]
+  cred_jar_ptr         = 0xc0ff786c  [sources: prepare_kernel_cred, cred_init] (pointer TO kmem_cache)
+  init_user_ns         = 0xc0f31010  [source: commit_creds namespace comparison]
+  __stack_chk_guard_ptr = 0xc0f211c8  [sources: sel_write_enforce, __schedule]
+  selinux_enforcing_boot = 0xc1036b3c [sources: enforcing_setup, selinux_init]
+  __per_cpu_offset     = 0xc0f2171c  [source: __schedule]
+  task_struct_cachep_ptr = 0xc0ff6f48 [source: fork_init]
+
+TASK_STRUCT OFFSETS (V370):
+  thread_info->task    = +0x0c
+  thread_info->cpu     = +0x10
+  task->real_cred      = +0x504
+  task->cred           = +0x508
+  task->comm           = +0x50c  (TASK_COMM_LEN=16)
+  task->signal         = +0x5bc
+  task->cgroups        = +0x648
+
+SELINUX_STATE STRUCT OFFSETS:
+  .disabled            = +0x00  (bool, 1 byte)
+  .enforcing           = +0x01  (bool, 1 byte)
+  .checkreqprot        = +0x02  (bool, 1 byte)
+  .avc                 = +0x0c  (pointer)
+  .ss                  = +0x10  (pointer)
+  struct size           = 20 bytes (from selinux_init memset)
+
+MODULE ADDRESSES (runtime, from /proc/modules):
+  8733bu               = 0xde8dc000 (2629632 bytes)
+  mali_kbase           = 0xddf01000 (364544 bytes)
+  mik                  = 0xdf02c000 (5517312 bytes)
+  misck                = 0xde50c000 (1003520 bytes)
+  dtv_driver           = 0xdebb2000 (2113536 bytes)
+  cfg80211             = 0xde403000 (507904 bytes)
+  utpa2k               = 0xbf363000 (10432512 bytes)
+  firmware_class       = 0xbf328000 (20480 bytes)
+  rtk_btusb            = 0xbf32e000 (49152 bytes)
+  tcl_sim_kb           = 0xbfdf7000 (16384 bytes)
+  devnode              = 0xbf037000 (16384 bytes)
+  mstar_fbdev_mi       = 0xbf33f000 (40960 bytes)
+  libdmdbraslia        = 0xbf34f000 (69632 bytes)
+  kdrv_alg             = 0xbf176000 (1773568 bytes)
+  kdrv_xc              = 0xbf05d000 (954368 bytes)
+  mwgifker             = 0xbf158000 (110592 bytes)
+  xcker                = 0xbfd8b000 (397312 bytes)
+  hdcp2x               = 0xbfd57000 (208896 bytes)
+  hdcp1x               = 0xbf147000 (65536 bytes)

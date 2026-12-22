@@ -1,0 +1,113 @@
+# GhostLock Profile Values — TCL 32S5K (kernel 4.19.116+ ARM32)
+# FASE 3 COMPLETE — 2026-12-18
+#
+# ALL 69 FIELDS POPULATED. Profile written to:
+#   ghostlock-4.14/src/gl_profile_tcl32s5k.h  (C header for compilation)
+#   ghostlock-4.14/profiles/tcl32s5k.conf      (text file for runtime loading)
+#
+# Format: field = value  ; source1 ; source2 ; status
+
+## KERNEL SYMBOL ADDRESSES
+
+init_task           = 0xc1229700  ; binary self-ref                  ; kallsyms ; CONFIRMED
+pi_task             = 0xc1229700  ; same as init_task                ; kara pattern ; CONFIRMED
+ashmem_fops         = 0xc0c9c338  ; kallsyms                        ; misc_device binary ; CONFIRMED
+ashmem_misc_fops    = 0xc12a6f90  ; ashmem_init disasm              ; binary ; CONFIRMED
+ashmem_open         = 0xc083f904  ; kallsyms                        ; fops dump ; CONFIRMED
+ashmem_release      = 0xc083f99c  ; kallsyms                        ; fops dump ; CONFIRMED
+ashmem_ioctl        = 0xc083efdc  ; kallsyms                        ; fops dump ; CONFIRMED
+ashmem_mmap         = 0xc083f76c  ; kallsyms                        ; fops dump ; CONFIRMED
+configfs_read_file  = 0xc039ca5c  ; kallsyms                        ; disasm verified ; CONFIRMED
+configfs_write_file = 0xc039cbb0  ; kallsyms                        ; disasm verified ; CONFIRMED
+
+## TASK_STRUCT OFFSETS (triple-verified)
+
+task_tasks_off      = 0x350  ; binary self-ref            ; show_state_filter disasm ; CONFIRMED
+task_real_cred_off  = 0x504  ; binary init_cred ptr       ; init_task read ; CONFIRMED
+task_cred_off       = 0x508  ; binary init_cred ptr       ; init_task read ; CONFIRMED
+task_comm_off       = 0x50C  ; binary "swapper"           ; init_idle sprintf ; CONFIRMED
+task_prio_off       = 0x48   ; binary (120)               ; rt_mutex_setprio ; CONFIRMED
+task_static_prio_off= 0x4C   ; binary (120)               ; deduced ; CONFIRMED
+task_normal_prio_off= 0x50   ; binary (120)               ; rt_mutex_setprio ; CONFIRMED
+task_rt_priority_off= 0x54   ; deduced +0x18 delta        ; pattern ; CONFIRMED
+task_sched_class_off= 0x58   ; binary idle_sched_class    ; init_idle disasm ; CONFIRMED
+task_pi_lock_off    = 0x59C  ; binary zero spinlock       ; remove_waiter movw ; CONFIRMED
+task_pi_waiters_off = 0x5A4  ; rt_mutex_enqueue_pi ldr    ; disasm ; CONFIRMED
+task_pi_top_task_off= 0x5AC  ; rt_mutex_setprio disasm    ; disasm ; CONFIRMED
+task_pi_blocked_on_off=0x5B0 ; remove_waiter str          ; disasm ; CONFIRMED
+
+## FILE_OPERATIONS OFFSETS (from ashmem_fops binary dump)
+# 4.19 added mmap_supported_flags at +0x30 → open/release shifted +4
+
+fops_read_off       = 0x08  ; binary dump              ; same as kara ; CONFIRMED
+fops_ioctl_off      = 0x24  ; binary dump              ; same as kara ; CONFIRMED
+fops_mmap_off       = 0x2C  ; binary dump              ; same as kara ; CONFIRMED
+fops_open_off       = 0x34  ; binary dump              ; kara+4 (mmap_supported_flags) ; CONFIRMED
+fops_release_off    = 0x3C  ; binary dump              ; kara+4 ; CONFIRMED
+
+## CONFIGFS_BUFFER OFFSETS (from configfs_read/write_file disasm)
+# Both functions use same offsets — dual verification
+
+configfs_page_off   = 0x10  ; read_file ldr/str [r7,0x10] ; write_file ldr/str [r8,0x10] ; CONFIRMED
+configfs_mutex_off  = 0x18  ; read_file add r4,r7,0x18    ; write_file add sl,r8,0x18 ; CONFIRMED
+configfs_needs_read_fill_off = 0x30  ; read_file ldr+cmp ; read_file str r0,[r7,0x30] ; CONFIRMED
+# Shifted from kara 0x2c: larger mutex in 4.19 (24 bytes vs 20)
+
+## CRED CAPABILITY OFFSETS (from init_cred at 0xc1234930 binary dump)
+
+cred_cap_permitted_off = 0x30  ; binary 0xFFFFFFFF 0x0000003F ; same as kara ; CONFIRMED
+cred_cap_effective_off = 0x38  ; binary 0xFFFFFFFF 0x0000003F ; same as kara ; CONFIRMED
+cred_cap_bset_off      = 0x40  ; binary 0xFFFFFFFF 0x0000003F ; same as kara ; CONFIRMED
+
+## FUTEX HASH
+
+futex_hash_len     = 3     ; constant 0xdeadbefb (JHASH+12) ; struct layout (3 words) ; CONFIRMED
+futex_hash_seed    = 0xdeadbeef  ; JHASH_INITVAL standard   ; binary ; CONFIRMED
+futex_hash_buckets = 1024  ; roundup_pow_of_two(256*4cpus)  ; RUNTIME VERIFY at 0xc12212d8
+
+## STACK STAMP (kara baseline — CALIBRATE on TV)
+
+stamp_waiter_depth = 0x168  ; do_futex SP+0x48 (inlined)   ; vmlinux.elf disasm ; CALCULATED (verify runtime)
+stamp_copy_depth   = 0x1D0  ; ipv6_setsockopt SP+0x60     ; vmlinux.elf disasm ; CALCULATED (verify runtime)
+stamp_socket_kind  = 1      ; SOCK_STREAM                 ; ; CONFIRMED
+
+## SELINUX
+
+selinux_enforcing   = 0xc1339670  ; selinux_state BSS           ; sel_write_enforce disasm ; CONFIRMED
+# 4.19: enforcing at byte +1 of selinux_state struct
+selinux_status_page = 0xc133bdec  ; selinux_ss(0xc133bcd4)+0x118 ; status_page disasm ; CONFIRMED
+
+## PAGE TRANSLATION
+
+mem_map            = 0xc13302c8  ; kallsyms (BSS)           ; SPARSEMEM VERIFY at runtime ; CONFIRMED
+pfn_offset         = 0x20000     ; PHYS_PFN_OFFSET direct   ; NEEDS CODE PATCH ; CONFIRMED
+page_struct_size   = 36          ; CONFIG_MEMCG=y layout calc; same as kara ; CONFIRMED
+lowmem_va_sub      = 0x60000000  ; PHYS-PAGE unsigned diff   ; ; CONFIRMED
+
+## IMAGE METADATA
+
+kernel_image_base  = 0xc0008000  ; standard ARM32            ; ; CONFIRMED
+kernel_size        = 0x0138f880  ; _end(0xc1397880)-base(0xc0008000) ; includes BSS ; CONFIRMED
+
+## SHA-256 HASHES
+
+boot_sha256        = 4b57f7db2d0d18ca5df171f661c1e142de855bca6226fe355e46443de5192f49
+kernel_sha256      = 86215afaeb6a907ecacdf5fd8f5fc54810cb8c243e44af7352ec3545253b0645
+kernel_config_sha256 = f2cea69c7fb416db5f78c913546f084139461547a169f9579549468b2551ac05
+ota_sha256         = 3de2074e3321a782e6de7862412088d4ec7bafb82277f1447c2058e7893b24ec
+second_sha256      = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+critical_anchors   = c9c029452019c77ddf3428f40feeea57b16d96015dddb0238494ae6d80d423e7
+
+## REQUIRED CODE PATCHES
+
+# 1. pfn_offset: direct value (0x20000) not kernel address
+#    - Remove from validate_loaded_profile addresses[] array
+#    - In gl_status_page_va: use value directly if !kernel_ptr(pfn_offset)
+#    See: ghostlock-4.14/src/gl_root_tcl_patches.h
+
+## RUNTIME CALIBRATION NEEDED (Fase 4)
+
+# 1. mem_map: read 0xc13302c8, verify non-NULL (SPARSEMEM_EXTREME)
+# 2. futex_hash_buckets: read 0xc12212d8, should be 1024
+# 3. stamp_waiter_depth: stack frame analysis or binary search
+# 4. stamp_copy_depth: stack frame analysis or binary search
